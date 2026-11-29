@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <meta
+      name="description"
+      content="고교 투수 기록으로 선수를 고르고 실제 신인 드래프트 지명 순번과 비교합니다."
+    />
+    <title>고교 투수 성적은 지명 순번과 얼마나 맞을까? · KBO Draft</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="KBO Draft 맨 위로">
+        <span class="wordmark-mark" aria-hidden="true">K</span>
+        <span>KBO <span class="wordmark-light">DRAFT LAB</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> 2026—2027 고교 투수</div>
+    </header>
+
+    <main id="top">
+      <section class="hero page-wrap" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">KBO 신인 드래프트 <span>·</span> 2026—2027</p>
+          <h1 id="page-title">고교 투수 성적은<br /><em>지명 순번과 얼마나 맞을까?</em></h1>
+          <p class="hero-deck">고교 투수 기록을 보고 실제 지명 순번과 비교합니다.</p>
+        </div>
+        <div class="hero-aside" aria-label="프로젝트 질문">
+          <span class="aside-label">핵심 질문</span>
+          <p>좋은 고교 성적은<br />빠른 지명으로 이어질까?</p>
+          <span class="aside-index">01 <i>—</i> 02</span>
+        </div>
+        <div class="hero-rule" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </section>
+
+      <section class="scout-section page-wrap" aria-labelledby="scout-title">
+        <div class="section-heading">
+          <div class="section-number">01</div>
+          <div>
+            <p class="eyebrow">선수 선택</p>
+            <h2 id="scout-title">투수 선택</h2>
+            <p class="section-intro">선수를 선택하면 고교 기록이 표시됩니다.</p>
+          </div>
+        </div>
+
+        <div class="scout-board" id="scout-board">
+          <div class="scout-controls">
+            <div class="control-group">
+              <span class="control-label" id="year-label">드래프트 연도</span>
+              <div class="segmented" role="group" aria-labelledby="year-label">
+                <button class="year-button" type="button" data-year="2027" aria-pressed="true">2027</button>
+                <button class="year-button" type="button" data-year="2026" aria-pressed="false">2026</button>
+              </div>
+            </div>
+            <label class="control-group player-picker" for="player-select">
+              <span class="control-label">선수 선택 <span id="cohort-count" class="control-count"></span></span>
+              <select id="player-select" disabled>
+                <option value="">데이터를 불러오는 중…</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="player-card" class="player-card" hidden aria-live="polite">
+            <div class="player-card-head">
+              <div class="player-monogram" id="player-monogram" aria-hidden="true">—</div>
+              <div>
+                <p class="eyebrow">고교 투수 기록</p>
+                <h3 id="player-name" tabindex="-1">선수 기록</h3>
+                <p id="player-school" class="player-school"></p>
+              </div>
+              <span class="hidden-pick" id="pick-status"><span class="lock-icon" aria-hidden="true">●</span> 지명 결과 비공개</span>
+            </div>
+            <div class="stat-grid" id="stat-grid"></div>
+            <div class="reveal-row">
+              <p id="reveal-hint">지명 순번은 선택 전까지 가려집니다.</p>
+              <button class="reveal-button" id="reveal-button" type="button" disabled>
+                지명 결과 보기 <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="outcome" class="outcome-card" hidden aria-live="polite">
+            <div class="outcome-seal" aria-hidden="true">결과<br />공개</div>
+            <div class="outcome-copy">
+              <p class="eyebrow">지명 결과</p>
+              <p class="outcome-line"><strong id="outcome-pick"></strong><span id="outcome-team"></span></p>
+              <p class="outcome-caption" id="outcome-caption"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pattern-section" class="pattern-section page-wrap" aria-labelledby="pattern-title" hidden>
+        <div class="section-heading">
+          <div class="section-number">02</div>
+          <div>
+            <p class="eyebrow">전체 선수 비교</p>
+            <h2 id="pattern-title">전체 선수 기록 비교</h2>
+            <p class="section-intro">지표를 바꿔 지명 순번과 비교합니다.</p>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow" id="chart-period"></p>
+              <h3 id="chart-title">평균자책점과 지명 순번</h3>
+            </div>
+            <span class="sample-pill" id="sample-count"></span>
+          </div>
+          <div class="metric-switch" role="group" aria-label="비교할 기록 지표">
+            <button type="button" class="metric-button" data-metric="era" aria-pressed="true">평균자책점</button>
+            <button type="button" class="metric-button" data-metric="strikeoutRate" aria-pressed="false">탈삼진율</button>
+            <button type="button" class="metric-button" data-metric="walkRate" aria-pressed="false">볼넷률</button>
+            <button type="button" class="metric-button" data-metric="whip" aria-pressed="false">WHIP</button>
+          </div>
+          <div class="chart-area">
+            <div id="draft-chart" role="group" aria-label="선택한 지표와 드래프트 지명 순번의 산점도"></div>
+          </div>
+          <div class="chart-bottomline">
+            <p id="correlation-summary" class="correlation-summary"></p>
+            <p id="metric-explanation" class="metric-explanation"></p>
+          </div>
+          <div class="chart-legend"><span class="legend-dot" aria-hidden="true"></span> 비교 선수 <span class="legend-selected" aria-hidden="true"></span> 선택한 선수</div>
+        </div>
+      </section>
+
+      <section id="relation-section" class="method-section page-wrap" aria-labelledby="method-title" hidden>
+        <div class="method-card">
+          <div class="method-title">
+            <h2 id="method-title">지명 순번과 기록의 관계</h2>
+          </div>
+          <div class="method-copy">
+            <p id="relationship-summary"></p>
+            <p id="data-note" class="sample-note" hidden></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer page-wrap">
+      <span>KBO DRAFT LAB</span>
+      <span>고교 기록과 지명 순번</span>
+    </footer>
+
+    <div id="load-error" class="load-error" role="alert" hidden></div>
+  </body>
+</html>
