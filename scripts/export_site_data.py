@@ -13,8 +13,7 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUTS = (
-    ROOT / "site" / "data" / "draft-data.json",
-    ROOT / "site-v2" / "data" / "draft-data.json",
+    ROOT / "assets" / "data" / "draft-data.json",
 )
 
 WORKBOOKS = [
@@ -224,3 +223,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
